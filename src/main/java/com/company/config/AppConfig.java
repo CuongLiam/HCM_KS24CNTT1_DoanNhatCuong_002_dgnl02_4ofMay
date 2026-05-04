@@ -1,6 +1,8 @@
 package com.company.config;
 
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -14,9 +16,14 @@ import org.thymeleaf.spring6.view.ThymeleafViewResolver;
 @ComponentScan(basePackages = "com.company")
 public class AppConfig {
 
+    @Autowired
+    private ApplicationContext applicationContext;
+
     @Bean
     public SpringResourceTemplateResolver templateResolver(){
         SpringResourceTemplateResolver resolver = new SpringResourceTemplateResolver();
+
+        resolver.setApplicationContext(applicationContext);
 
         resolver.setPrefix("/WEB-INF/views/");
         resolver.setSuffix(".html");
