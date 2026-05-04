@@ -1,10 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Customer Form</title>
 </head>
 <body>
+
+<h2 th:text="${customer.id == null} ? 'Thêm mới khách hàng' : 'Cập nhật khách hàng'"></h2>
+
+<!-- ===== FORM CREATE ===== -->
+<form th:if="${customer.id == null}"
+      th:action="@{/customers/save}"
+      th:object="${customer}"
+      method="post">
+
+    <div>
+        Tên: <input type="text" th:field="*{fullName}">
+    </div>
+
+    <div>
+        SĐT: <input type="text" th:field="*{phone}">
+    </div>
+
+    <div>
+        Email: <input type="text" th:field="*{email}">
+    </div>
+
+    <div>
+        Địa chỉ: <input type="text" th:field="*{address}">
+    </div>
+
+    <div>
+        Loại KH:
+        <select th:field="*{customerType}">
+            <option value="Thường">Thường</option>
+            <option value="Bạc">Bạc</option>
+            <option value="Vàng">Vàng</option>
+            <option value="Bạch kim">Bạch kim</option>
+        </select>
+    </div>
+
+    <div>
+        Điểm: <input type="number" th:field="*{loyaltyPoints}">
+    </div>
+
+    <button type="submit">Thêm mới</button>
+</form>
+
+
+<!-- ===== FORM UPDATE ===== -->
+<form th:if="${customer.id != null}"
+      th:action="@{/customers/update}"
+      th:object="${customer}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <div>
+        Tên: <input type="text" th:field="*{fullName}">
+    </div>
+
+    <div>
+        SĐT: <input type="text" th:field="*{phone}">
+    </div>
+
+    <div>
+        Email: <input type="text" th:field="*{email}">
+    </div>
+
+    <div>
+        Địa chỉ: <input type="text" th:field="*{address}">
+    </div>
+
+    <div>
+        Loại KH:
+        <select th:field="*{customerType}">
+            <option value="Thường">Thường</option>
+            <option value="Bạc">Bạc</option>
+            <option value="Vàng">Vàng</option>
+            <option value="Bạch kim">Bạch kim</option>
+        </select>
+    </div>
+
+    <div>
+        Điểm: <input type="number" th:field="*{loyaltyPoints}">
+    </div>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+<br>
+<a th:href="@{/customers}">← Quay lại danh sách</a>
 
 </body>
 </html>

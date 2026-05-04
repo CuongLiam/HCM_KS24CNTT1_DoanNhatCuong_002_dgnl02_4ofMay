@@ -30,10 +30,25 @@ public class CustomerService {
         list.removeIf(customer -> customer.getId().equals(id));
     }
 
+//    public void update(Customer customer){
+//        delete(customer.getId());
+//        list.add(customer);
+//    }
+
     public void update(Customer customer){
-        delete(customer.getId());
-        list.add(customer);
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).getId().equals(customer.getId())) {
+                list.set(i, customer);
+                return;
+            }
+        }
     }
 
+    public List<Customer> search(String keyword){
+        return list.stream()
+                .filter(c -> c.getFullName().toLowerCase().contains(keyword.toLowerCase())
+                        || c.getPhone().contains(keyword))
+                .toList();
+    }
 
 }

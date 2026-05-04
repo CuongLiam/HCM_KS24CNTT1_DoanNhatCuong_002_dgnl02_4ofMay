@@ -8,37 +8,39 @@
 
 <h2>Danh sách khách hàng</h2>
 
-<!--<form th:action="" method="get">-->
-<!--    <input type="text" name="keyword" placeholder="tên kh cần tìm..."  th:value="">-->
-<!--    <button type="submit">Search</button>-->
-<!--</form>-->
+<form method="get" th:action="@{/customers}">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Tìm theo tên hoặc SĐT">
+    <button type="submit">Search</button>
+</form>
+
+<a th:href="@{/customers/create}">+ Thêm mới</a>
 
 <table border="1">
     <tr>
+        <th>STT</th>
         <th>Họ tên</th>
         <th>SĐT</th>
         <th>Email</th>
-        <th>Địa chỉ</th>
-        <th>Loại khách hàng</th>
-        <th>Điểm trung thành</th>
+        <th>Loại KH</th>
+        <th>Điểm</th>
         <th>Action</th>
     </tr>
 
     <tr th:if="${#lists.isEmpty(customers)}">
-        <td colspan="7">Chưa có khách hàng nào</td>
+        <td colspan="7">Chưa có khách hàng nào trong hệ thống</td>
     </tr>
 
-    <tr th:each="c : ${customers} " >
-        <td th:text = "${c.fullName}"></td>
-        <td th:text = "${c.phone}"></td>
-        <td th:text = "${c.email}"></td>
-        <td th:text = "${c.address}"></td>
-        <td th:text = "${c.customerType}"></td>
-        <td th:text = "${c.loyaltyPoints}"></td>
-
+    <tr th:each="c, iter : ${customers}">
+        <td th:text="${iter.index + 1}"></td>
+        <td th:text="${c.fullName}"></td>
+        <td th:text="${c.phone}"></td>
+        <td th:text="${c.email}"></td>
+        <td th:text="${c.customerType}"></td>
+        <td th:text="${c.loyaltyPoints}"></td>
         <td>
-            <a href="*">Edit</a>
-            <a href="*">Delete</a>
+            <a th:href="@{'/customers/edit/' + ${c.id}}">Edit</a>
+            <a th:href="@{'/customers/delete/' + ${c.id}}"
+               onclick="return confirm('Xóa thật không?')">Delete</a>
         </td>
     </tr>
 </table>
